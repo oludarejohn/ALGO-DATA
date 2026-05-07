@@ -1,0 +1,37 @@
+FUNCTION dot_product(v1 : ARRAY OF INTEGER, v2 : ARRAY OF INTEGER) : INTEGER
+VAR
+    i, ps : INTEGER;
+BEGIN
+    ps := 0;
+    FOR i FROM 0 TO LENGTH(v1)-1 DO
+        ps := ps + v1[i] * v2[i];
+    END_FOR
+    RETURN ps;
+END
+
+// Main Algorithm using Function
+algorithm CheckOrthogonalVectorsFunction
+VAR
+    n, size, i, j : INTEGER;
+    v1, v2 : ARRAY[10] OF INTEGER;
+BEGIN
+    Write("Enter number of vector pairs: ");
+    Read(n);
+
+    FOR i FROM 1 TO n DO
+        Write("Enter size of vectors: ");
+        Read(size);
+
+        Write("Enter first vector:");
+        FOR j FROM 0 TO size-1 DO Read(v1[j]); END_FOR
+
+        Write("Enter second vector:");
+        FOR j FROM 0 TO size-1 DO Read(v2[j]); END_FOR
+
+        IF dot_product(v1, v2) = 0 THEN
+            Write("Pair ", i, ": Orthogonal");
+        ELSE
+            Write("Pair ", i, ": Not Orthogonal");
+        END_IF
+    END_FOR
+END

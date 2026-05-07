@@ -1,0 +1,32 @@
+algorithm Check Or thogonal Vectors
+
+VAR
+    n, size, i, j, ps : INTEGER;
+    v1, v2 : ARRAY[10] OF INTEGER;
+BEGIN
+    Write("Enter number of vector pairs: ");
+    Read(n);
+    FOR i FROM 1 TO n DO
+        Write("Enter size of vectors: ");
+        Read(size);
+
+        Write("Enter elements of first vector:");
+        FOR j FROM 0 TO size-1 DO
+            Read(v1[j]);
+        END_FOR
+
+        Write("Enter elements of second vector:");
+        FOR j FROM 0 TO size-1 DO
+            Read(v2[j]);
+        END_FOR
+
+        dot_product(v1, v2, ps);
+        // Call the procedure
+
+        IF ps = 0 THEN
+            Write("Pair ", i, ": Orthogonal");
+        ELSE
+            Write("Pair ", i, ": Not Orthogonal");
+        END_IF
+    END_FOR
+END
